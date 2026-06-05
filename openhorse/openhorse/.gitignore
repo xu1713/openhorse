@@ -1,0 +1,55 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+
+# Node
+node_modules/
+web/dist/
+web/node_modules/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Env & secrets
+.env
+.env.local
+*.pem
+
+# Logs
+*.log
+
+# Build artifacts
+*.zip
+*.tar.gz
+*.tgz
+*.whl
+
+# Hermes / OpenHorse session store
+*.sqlite
+*.sqlite3
+
+# Docker
+.dockerignore
+
+# Nix
+result/
+
+# Docs build
+website/node_modules/
+website/build/
+website/.docusaurus/
+
+# Plans
+plans/

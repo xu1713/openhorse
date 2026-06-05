@@ -1,0 +1,196 @@
+# =============================================================================
+# OpenHorse Agent - 国内优化配置
+# =============================================================================
+# 基于 Hermes Agent 改造，屏蔽国外服务，启用国内替代
+# 使用方式: hermes --config ~/openhorse/openhorse_config.yaml
+# =============================================================================
+
+model:
+  default: deepseek-v4-flash
+  provider: deepseek
+  base_url: https://api.deepseek.com
+
+# =============================================================================
+# 国内模型提供商（已预配，开箱即用）
+# =============================================================================
+providers:
+  deepseek:
+    api_key: ""
+    base_url: https://api.deepseek.com
+  alibaba:
+    api_key: ""
+    base_url: https://dashscope.aliyuncs.com/compatible-mode/v1
+  minimax:
+    api_key: ""
+    base_url: https://api.minimax.chat/v1
+  stepfun:
+    api_key: ""
+    base_url: https://api.stepfun.com/v1
+  kimi:
+    api_key: ""
+    base_url: https://api.moonshot.cn/v1
+
+# =============================================================================
+# 回退提供商（国内优先）
+# =============================================================================
+fallback_providers:
+  - provider: deepseek
+    model: deepseek-chat
+  - provider: alibaba
+    model: qwen-plus
+  - provider: minimax
+    model: minimax-text-01
+  - provider: stepfun
+    model: step-2-16k
+
+# =============================================================================
+# 工具集配置
+# =============================================================================
+agent:
+  max_turns: 90
+  disabled_toolsets:
+    # === 国外社交平台（默认屏蔽） ===
+    - discord
+    - discord_admin
+    - slack
+    - whatsapp
+    - signal
+    - mattermost
+    - matrix
+    - bluebubbles
+    - email          # 国外邮件服务
+    - sms            # Twilio 短信
+    - homeassistant  # 国外智能家居
+
+    # === 国外媒体/搜索 ===
+    - x_search       # X/Twitter 搜索
+    - spotify        # Spotify 音乐
+
+    # === 国外视频会议 ===
+    - google_meet
+
+  verbose: false
+  reasoning_effort: medium
+  gateway_timeout: 1800
+  api_max_retries: 3
+  image_input_mode: auto
+
+# =============================================================================
+# 终端配置
+# =============================================================================
+terminal:
+  backend: local
+  cwd: .
+  timeout: 180
+  persistent_shell: true
+  lifetime_seconds: 300
+
+# =============================================================================
+# 浏览器配置 - 使用本地 CDP 连接真实 Chrome
+# =============================================================================
+browser:
+  engine: auto
+  auto_local_for_private_urls: true
+  cdp_url: ""
+  inactivity_timeout: 120
+
+# =============================================================================
+# 国内搜索服务配置
+# =============================================================================
+web:
+  backend: ""
+  search_backend: ""
+  extract_backend: ""
+
+# =============================================================================
+# 国内消息平台（默认启用）
+# =============================================================================
+platforms:
+  weixin:
+    enabled: false
+    extra:
+      dm_policy: open   # Web 扫码绑定后可直接私信，无需配对码
+
+platform_toolsets:
+  cli:
+    - hermes-cli
+  dingtalk:
+    - hermes-dingtalk
+  feishu:
+    - hermes-feishu
+  weixin:
+    - hermes-weixin
+  wecom:
+    - hermes-wecom
+  qqbot:
+    - hermes-qqbot
+  yuanbao:
+    - hermes-yuanbao
+
+# =============================================================================
+# 国内化显示配置
+# =============================================================================
+display:
+  language: zh-CN
+  personality: helpful
+  streaming: true
+  compact: false
+  skin: default
+  timestamps: false
+  show_reasoning: false
+  show_cost: false
+
+# =============================================================================
+# Web 管理面板
+# =============================================================================
+dashboard:
+  theme: openhorse-light         # 默认亮色界面
+  show_token_analytics: true   # 显示「用量统计」菜单及历史 Token 数据
+
+# =============================================================================
+# TTS 语音配置（优先使用国内服务）
+# =============================================================================
+tts:
+  provider: edge    # Edge TTS 免费可用
+  edge:
+    voice: zh-CN-XiaoxiaoNeural
+
+# =============================================================================
+# 记忆模块
+# =============================================================================
+memory:
+  memory_enabled: true
+  user_profile_enabled: true
+  memory_char_limit: 2200
+  user_char_limit: 1375
+  provider: ""
+
+# =============================================================================
+# 子代理配置
+# =============================================================================
+delegation:
+  model: ""
+  provider: ""
+  max_concurrent_children: 3
+  max_spawn_depth: 1
+  orchestrator_enabled: true
+
+# =============================================================================
+# 技能系统
+# =============================================================================
+skills:
+  external_dirs: []
+  template_vars: true
+  guard_agent_created: false
+  creation_nudge_interval: 15
+
+# =============================================================================
+# 插件配置
+# =============================================================================
+plugins:
+  # 记忆插件 - 可接入国内记忆服务
+  memory:
+    provider: ""
+  # 图片生成 - 可接入通义万相/文心一格
+  image_gen:
+    provider: ""
